@@ -20,11 +20,11 @@ The Authorized Sender can:
 - View the sender dashboard and alert statistics.
 - Create emergency alerts.
 - View and manage alerts.
-- Edit existing alerts.
-- Review alerts.
+- Edit their own draft alerts.
+- Review eligible alerts.
 - Publish reviewed alerts.
-- Cancel alerts.
-- Delete alerts.
+- Cancel published alerts.
+- Delete their own draft alerts.
 - View alert details and activity information.
 
 ### 2. Recipient
@@ -119,9 +119,11 @@ composer install
 
 This installs the Laravel dependencies listed in `composer.lock`.
 
+Make sure Composer uses PHP 8.3 or higher.
+
 ### Step 3: Create the Environment File
 
-Copy the example environment file:
+Copy the example environment file.
 
 **Windows PowerShell:**
 
@@ -288,7 +290,7 @@ The following are the main application routes:
 | PATCH | `/alerts/{alert}/review` | Authorized Sender | Reviews an alert. |
 | PATCH | `/alerts/{alert}/publish` | Authorized Sender | Publishes an alert. |
 | PATCH | `/alerts/{alert}/cancel` | Authorized Sender | Cancels an alert. |
-| DELETE | `/alerts/{alert}` | Authorized Sender | Deletes an alert. |
+| DELETE | `/alerts/{alert}` | Authorized Sender | Deletes an eligible draft alert. |
 | POST | `/alerts/{alert}/acknowledge` | Recipient | Acknowledges an alert. |
 | GET | `/alerts/{alert}` | Authenticated users | Displays alert details. |
 
@@ -322,13 +324,15 @@ The application uses Laravel Eloquent relationships.
 
 ## Testing
 
-To execute the project's automated tests, run:
+Automated test cases are not currently included in this repository.
+
+To check for available tests, run:
 
 ```bash
 php artisan test
 ```
 
-Make sure the required PHP extensions and test environment are properly configured.
+The command may report that no tests were found until automated test cases are added.
 
 ## Troubleshooting
 
@@ -396,4 +400,4 @@ php artisan config:clear
 
 ## License
 
-This project is licensed under the MIT License, as specified in the project Composer configuration.
+A separate LICENSE file is not currently included in this repository. Please contact the project developers regarding permissions for reuse and distribution.

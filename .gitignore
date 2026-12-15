@@ -1,10 +1,15 @@
 /vendor
 /node_modules
-/.env
 /.phpunit.cache
 /public/hot
+/public/build
 /storage/*.key
 /storage/logs/*
 !/storage/logs/.gitignore
 /bootstrap/cache/*.php
 .DS_Store
+
+# Environment files
+/.env
+/.env.*
+!/.env.example
